@@ -1,8 +1,8 @@
-# Z Eryuan · Companion AI Agent
+# z-eryuan · Companion AI Agent
 
 A companion AI agent built from scratch — with long-term memory, task planning, and self-reflection. The entire agent loop (**ReAct / Plan-and-Execute / Reflexion**) is hand-written, with zero dependency on frameworks like LangChain.
 
-> Repo name is `alita`; the project is consistently named **Z Eryuan** (Z 二次元). Internal identifiers
+> Repo name is `alita`; the project is consistently named **z-eryuan**. Internal identifiers
 > (`MONENGAgent`, the `MONENG` preset name) keep their historical names.
 
 ## Highlights
@@ -40,10 +40,10 @@ system prompt = persona + memory + capability (ReAct) + tools
 
 | Module | File | Role |
 |--------|------|------|
-| Profile | `modules/profile.py` | who MONENG is |
-| Memory | `modules/memory.py` | what MONENG remembers |
-| Planning | `modules/planning.py` | how MONENG decomposes tasks |
-| Action | `core/tools.py` + `tools/builtin.py` | what MONENG can do |
+| Profile | `modules/profile.py` | who the agent is |
+| Memory | `modules/memory.py` | what the agent remembers |
+| Planning | `modules/planning.py` | how the agent decomposes tasks |
+| Action | `core/tools.py` + `tools/builtin.py` | what the agent can do |
 
 ## Tech Stack
 

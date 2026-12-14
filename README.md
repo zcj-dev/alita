@@ -1,6 +1,6 @@
-# Z 二次元 · 陪伴型智能体（alita）
+# z-eryuan · 陪伴型智能体（alita）
 
-![Z 二次元](banner.svg)
+![z-eryuan](banner.svg)
 
 > **A companion agent runtime written from scratch in Python** — the ReAct / Plan-and-Execute /
 > Reflexion loops, the three-tier memory and the tool registry are all hand-rolled. No LangChain,
@@ -9,7 +9,7 @@
 从一个「陪你看 AI 入门」的人设起步，做成一套**从零手写的 agent 运行时**：会话、画像、长期记忆、
 任务规划与反思、工具调用、RAG 检索，全部自己写，方便看清每一步。
 
-> 仓库名为 `alita`，项目名统一为 **Z 二次元**（z-eryuan）。代码里的内部标识符（`MONENGAgent`、
+> 仓库名为 `alita`，项目名统一为 **z-eryuan**。代码里的内部标识符（`MONENGAgent`、
 > `MONENG` 预设名）为历史命名，保持不动。
 
 ## 为什么要从这个项目看起
