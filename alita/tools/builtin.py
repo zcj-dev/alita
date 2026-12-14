@@ -30,7 +30,9 @@ _SAFE_OPS = {
 
 def _safe_eval(expr: str):
     """只允许数字、括号和 + - * / ** %，杜绝任意代码执行。"""
-    expr = re.sub(r"[^0-9+\-*/%(). ]", "", expr)
+    expr = re.sub(r"[^0-9+\-*/%(). ]", "", expr).strip()
+    if not expr:
+        raise ValueError("表达式为空")
     node = ast.parse(expr, mode="eval")
 
     def walk(n):

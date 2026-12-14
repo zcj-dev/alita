@@ -1,4 +1,4 @@
-# 项目：MONENG —— 陪伴型 AI 智能体（从零手写 Agent 引擎）
+# 项目：Z 二次元 —— 陪伴型 AI 智能体（从零手写 Agent 引擎）
 
 ## 一句话描述
 从零实现具备长期记忆、任务规划与反思能力的陪伴型 AI 智能体，核心 Agent 循环（ReAct / Plan-and-Execute / Reflexion）全部手写，不依赖 LangChain 等现成框架。

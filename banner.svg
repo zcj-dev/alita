@@ -38,7 +38,7 @@
     <circle cx="900" cy="450" r="8"/>
     <circle cx="1050" cy="520" r="6"/>
   </g>
-  <text x="600" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="bold" fill="url(#title)">MONENG</text>
+  <text x="600" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="96" font-weight="bold" fill="url(#title)">Z 二次元</text>
   <text x="600" y="395" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#7dd3fc" letter-spacing="4">Companion AI Agent</text>
   <text x="600" y="445" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#94a3b8">ReAct · Memory · Planning · Reflexion</text>
 </svg>

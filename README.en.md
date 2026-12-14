@@ -1,6 +1,9 @@
-# MONENG · Companion AI Agent
+# Z Eryuan · Companion AI Agent
 
 A companion AI agent built from scratch — with long-term memory, task planning, and self-reflection. The entire agent loop (**ReAct / Plan-and-Execute / Reflexion**) is hand-written, with zero dependency on frameworks like LangChain.
+
+> Repo name is `alita`; the project is consistently named **Z Eryuan** (Z 二次元). Internal identifiers
+> (`MONENGAgent`, the `MONENG` preset name) keep their historical names.
 
 ## Highlights
 

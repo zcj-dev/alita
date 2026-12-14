@@ -1,85 +1,125 @@
-# MONENG · 陪伴型智能体
+# Z 二次元 · 陪伴型智能体（alita）
 
-![MONENG](banner.svg)
+![Z 二次元](banner.svg)
 
-从零构建陪伴型智能体系统。当前进度：**底座 ✅ → 骨架 ✅ → 四大模块 ✅ → 循环进阶 ✅ → RAG 知识库 ✅**。
+> **A companion agent runtime written from scratch in Python** — the ReAct / Plan-and-Execute /
+> Reflexion loops, the three-tier memory and the tool registry are all hand-rolled. No LangChain,
+> no agent framework, one HTTP dependency.
 
-> English: [README.en.md](README.en.md)
+从一个「陪你看 AI 入门」的人设起步，做成一套**从零手写的 agent 运行时**：会话、画像、长期记忆、
+任务规划与反思、工具调用、RAG 检索，全部自己写，方便看清每一步。
 
-## 项目结构
+> 仓库名为 `alita`，项目名统一为 **Z 二次元**（z-eryuan）。代码里的内部标识符（`MONENGAgent`、
+> `MONENG` 预设名）为历史命名，保持不动。
 
-```
-alita/
-├── main.py                 # 入口：多轮对话 + plan 规划模式
-├── demo.py                 # 演示脚本（4 场景，截图做作品集）
-├── banner.svg              # 封面图
-├── RESUME.md               # 简历项目描述
-├── requirements.txt
-├── .env.example            # 配置模板（复制为 .env 填密钥）
-├── memory.json             # 长期记忆（运行时自动生成）
-├── docs/                   # 把 .txt/.md 文档放这里，启用知识库检索
-└── alita/
-    ├── __init__.py
-    ├── config.py           # 单一配置入口 + 日志
-    ├── agent.py            # ★ MONENGAgent：引擎+会话+画像+记忆+规划
-    ├── core/
-    │   ├── llm.py          # LLM 客户端（chat + stream）
-    │   ├── tools.py        # 工具结构 + 注册表
-    │   ├── session.py      # 短期记忆
-    │   └── agent.py        # ★ ReActAgent 引擎
-    ├── modules/
-    │   ├── profile.py      # ★ Profile 画像
-    │   ├── memory.py       # ★ Memory 长期记忆
-    │   └── planning.py     # ★ Planning 任务拆解 + 反思
-    └── tools/
-        ├── builtin.py      # 内置工具
-        └── knowledge.py    # ★ RAG 知识库检索
-```
+## 为什么要从这个项目看起
 
-## 快速开始
+大多数「AI 智能体」教程是把 LangChain 拼起来。这个项目反过来——把框架会替你做的事拆开写一遍：
+
+- **ReAct 循环**是它自己的 `for step in range(MAX_STEPS)`，不是黑盒 chain；
+- **记忆**就是 `memory.json` 三个字段，能开文件看；
+- **规划**是一次 prompt + 一次 `critique` 调用，失败了几轮你能数出来；
+- 每一步都写日志（`alita.log`），调试时能回放模型到底想了什么。
+
+## Highlights
+
+- **Hand-written ReAct loop** — Thought → Action → Observation, stateless by design
+  (reasoning decoupled from memory storage)
+- **Three-tier memory** — short-term (session history) / long-term (`memory.json`, survives
+  restarts) / working (ReAct scratchpad, never persisted)
+- **Plan-and-Execute + Reflexion** — decompose → execute step by step → self-critique → retry
+- **Modular prompt injection** — persona / memory / capability are independent sections, each
+  rendered by its own module and assembled at runtime
+- **9 tools** — calculator, time, weather, read file, web search, web fetch, save/recall memory,
+  RAG search over local docs
+- **OpenAI-compatible client** — one `requests` call; works with Groq / Qwen / DeepSeek / local
+  gateways; supports streaming and logging
+
+## Project status
+
+| Piece | State | File |
+|---|---|---|
+| ReAct loop engine | ✅ | `alita/core/agent.py` |
+| Session (short-term) | ✅ | `alita/core/session.py` |
+| Tool registry | ✅ | `alita/core/tools.py` |
+| Profile (persona) | ✅ | `alita/modules/profile.py` |
+| Memory (long-term) | ✅ | `alita/modules/memory.py` |
+| Planning + Reflexion | ✅ | `alita/modules/planning.py` |
+| Built-in tools | ✅ | `alita/tools/builtin.py` |
+| RAG over `docs/` | ✅ | `alita/tools/knowledge.py` |
+| Unit tests + CI | ✅ | `tests/`, `.github/workflows/ci.yml` |
+
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-copy .env.example .env        # 编辑 .env 填入 LLM_API_KEY
-python main.py                # 交互对话
-python demo.py                # 4 场景演示（截图用）
+copy .env.example .env      # fill in LLM_API_KEY (and optionally LLM_BASE_URL / LLM_MODEL)
+python main.py              # interactive chat
+python demo.py              # 4 scripted scenes (memory → recall → tools → planning)
 ```
 
-## 两大模式
+## Two modes
 
-| 模式 | 命令 | 引擎 | 适用 |
-|------|------|------|------|
-| 对话 | 直接输入 | ReAct | 闲聊、简单问答、单步任务 |
-| 规划 | `plan <任务>` | Plan-and-Execute + Reflexion | 复杂多步任务 |
+| Mode | Command | Engine | When |
+|---|---|---|---|
+| Chat | plain input | ReAct | casual talk, single-step tasks |
+| Plan | `plan <task>` | Plan-and-Execute + Reflexion | multi-step tasks |
 
-## 核心能力
+## Architecture
 
-- **ReAct 循环**：Thought → Action → Observation，手写引擎
-- **三层记忆**：短期（会话）/ 长期（JSON 持久化）/ 工作（执行草稿）
-- **Plan-and-Execute + Reflexion**：拆解 → 执行 → 反思改进
-- **RAG 知识库**：把文档放进 `docs/`，MONENG 即可检索回答（`search_docs` 工具）
+```
+system prompt = persona + memory + capability (ReAct) + tool list
+```
 
-## 9 个工具
+Each module renders its own section and injects it; none of them import each other.
+`MONENGAgent` is the only place they are composed.
 
-`calculator` 计算 · `current_time` 时间 · `get_weather` 天气 · `read_file` 读文件 · `search_web` 联网搜索 · `get_http` 抓网页 · `save_memory` 记记忆 · `recall_memory` 忆记忆 · `search_docs` 知识库检索
+```
+alita/
+├── main.py                 # CLI entry: chat + plan modes
+├── demo.py                 # 4 scripted scenes
+├── tests/                  # unittest suite, no network needed
+└── alita/
+    ├── config.py           # single config entry point + logging
+    ├── agent.py            # MONENGAgent: engine + session + profile + memory + planner
+    ├── core/
+    │   ├── llm.py          # OpenAI-compatible client (chat + stream)
+    │   ├── tools.py        # Tool dataclass + registry
+    │   ├── session.py      # short-term memory with trimming
+    │   └── agent.py        # ReAct loop engine
+    ├── modules/
+    │   ├── profile.py      # persona definitions
+    │   ├── memory.py       # long-term memory (JSON) + memory tools
+    │   └── planning.py     # plan / critique
+    └── tools/
+        ├── builtin.py      # built-in tools
+        └── knowledge.py    # RAG search over docs/
+```
 
-## 四大模块
+## Tests
 
-| 模块 | 状态 | 文件 | 职责 |
-|------|------|------|------|
-| Profile 画像 | ✅ | `modules/profile.py` | 决定 MONENG 是谁 |
-| Memory 记忆 | ✅ | `modules/memory.py` | 三层记忆，长期记忆持久化 |
-| Planning 规划 | ✅ | `modules/planning.py` | 任务拆解 + 反思 |
-| Action 行动 | ✅ | `core/tools.py` + `tools/` | 9 个工具 + RAG 检索 |
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
 
-## 架构思想
+The suite is offline: LLM calls are stubbed, and it covers the ReAct tool-call parsing, session
+trimming, memory search/add/delete, planner step parsing, the RAG keyword search and the
+tool registry's error handling.
 
-system prompt = **人设段** + **记忆段** + **能力段(ReAct)** + **工具清单**
+## Engineering notes
 
-每个模块只注入自己那一段，互不依赖、独立替换。
+- **Tools fail softly.** `ToolRegistry.call` catches every exception and returns a string — a
+  broken tool must never kill the agent loop.
+- **Parsing is defensive.** `Action: name[arg]` is matched with a DOTALL regex and the loop keeps
+  prompting the model if it emits neither an Action nor a Final Answer.
+- **Secrets stay out.** `.env` is ignored; `.env.example` carries placeholders only.
 
-## 升级方向
+## Roadmap
 
-- 记忆检索 → 向量检索（embedding + ChromaDB）
-- 知识库检索 → 向量语义匹配
-- 加更多工具（发送邮件、操作数据库等）
+- memory retrieval → vector search (embedding + ChromaDB)
+- knowledge search → semantic matching
+- more tools (email, database, ...)
+
+## License
+
+MIT
