@@ -2,6 +2,11 @@
 
 ![z-eryuan](banner.svg)
 
+[![CI](https://github.com/zcj-dev/alita/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/alita/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+![deps](https://img.shields.io/badge/deps-requests%20%2B%20dotenv-lightgrey)
+
 > **A companion agent runtime written from scratch in Python** — the ReAct / Plan-and-Execute /
 > Reflexion loops, the three-tier memory and the tool registry are all hand-rolled. No LangChain,
 > no agent framework, one HTTP dependency.
