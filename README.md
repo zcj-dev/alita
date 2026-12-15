@@ -3,6 +3,7 @@
 ![z-eryuan](banner.svg)
 
 [![CI](https://github.com/zcj-dev/alita/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/alita/actions/workflows/ci.yml)
+[![Secret Scan](https://github.com/zcj-dev/alita/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/zcj-dev/alita/actions/workflows/secret-scan.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![deps](https://img.shields.io/badge/deps-requests%20%2B%20dotenv-lightgrey)
